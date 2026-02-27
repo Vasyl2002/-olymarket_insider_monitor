@@ -1,0 +1,30 @@
+# Пример systemd-юнита для автозапуска Polymarket Insider Monitor на VPS.
+#
+# 1. Скопировать на сервер:
+#    sudo cp polymarket-insider.service.example /etc/systemd/system/polymarket-insider.service
+#
+# 2. Отредактировать: заменить YOUR_USER и пути на свои:
+#    sudo nano /etc/systemd/system/polymarket-insider.service
+#
+# 3. Включить и запустить:
+#    sudo systemctl daemon-reload
+#    sudo systemctl enable polymarket-insider
+#    sudo systemctl start polymarket-insider
+#    sudo systemctl status polymarket-insider
+#
+# Логи: journalctl -u polymarket-insider -f
+
+[Unit]
+Description=Polymarket Insider Monitor
+After=network.target
+
+[Service]
+Type=simple
+User=YOUR_USER
+WorkingDirectory=/home/YOUR_USER/polymarket_insider_monitor
+ExecStart=/home/YOUR_USER/polymarket_insider_monitor/.venv/bin/python main.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
